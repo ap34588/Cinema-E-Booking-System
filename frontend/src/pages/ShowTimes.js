@@ -2,8 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import ShowList from '../components/ShowList.jsx';
-import bookingApi from '../services/bookingApi.js';
 import { useSearch } from '../context/SearchContext.js';
+import bookingApi from '../services/bookingApi.js';
 
 export default function ShowTimes() {
   const { movieId } = useParams();
@@ -112,11 +112,17 @@ export default function ShowTimes() {
   }
 
   // Apply client-side name filter using global search query and filters
+  // But DON'T redirect if we're viewing a specific movie's showtimes
   const { query, filters } = useSearch();
   const navigate = useNavigate();
   const moviesFiltered = useMemo(() => {
+    // If we have a movieId, we're viewing showtimes for a specific movie - don't filter or redirect
+    if (movieId) {
+      return movies;
+    }
+    
     const qRaw = (query || '').trim();
-    // If name filter is active and a query exists, redirect user to /movies
+    // If name filter is active and a query exists, redirect user to /movies (search results)
     if (filters && filters.name && qRaw) {
       setTimeout(() => navigate('/movies'), 0);
       return movies;
@@ -125,7 +131,7 @@ export default function ShowTimes() {
     if (!filters || !filters.name) return movies;
     if (!qLower) return movies;
     return movies.filter((m) => (m.title || '').toLowerCase().includes(qLower));
-  }, [movies, query, filters, navigate]);
+  }, [movies, query, filters, navigate, movieId]);
 
   return (
     <div style={{ minHeight: '70vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, background: 'transparent' }}>
