@@ -1,0 +1,241 @@
+/* AdminDashboard.css */
+
+/* Body */
+.body {
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #252933;
+  color: #f5f5f5;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Header */
+.header {
+  background-color: #661b1c;
+  padding: 20px 40px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+.headerTitle {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+/* Container */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* Admin Cards */
+.adminCards {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+}
+.adminCard {
+  background-color: #12151c;
+  width: 280px;
+  height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+}
+.adminCardIcon {
+  width: 120px;
+  height: 120px;
+  background-color: #661b1c;
+  border-radius: 50%;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.iconStyle {
+  color: #f5f5f5;
+  width: 60px;
+  height: 60px;
+}
+.adminCardTitle {
+  font-size: 24px;
+  text-align: center;
+  font-weight: 500;
+  padding: 0 20px;
+}
+
+/* Back button */
+.backButton {
+  background-color: #661b1c;
+  color: #f5f5f5;
+  border: none;
+  padding: 12px 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 30px;
+  transition: all 0.3s ease;
+}
+
+/* Management Header */
+.managementHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+/* Item Card */
+.itemCardDetailed {
+  background-color: #12151c;
+  padding: 25px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.itemInfoTitle {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+.itemInfoSubtitle {
+  color: #b0b0b0;
+  font-size: 14px;
+}
+
+/* Item Actions */
+.itemActions {
+  display: flex;
+  gap: 10px;
+}
+.btnManage {
+  padding: 8px 20px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  background-color: #661b1c;
+  color: #f5f5f5;
+  transition: all 0.3s ease;
+}
+.btnDelete {
+  padding: 8px 20px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  background-color: #3a3a3a;
+  color: #f5f5f5;
+  transition: all 0.3s ease;
+}
+
+/* Modal */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modalContent {
+  background-color: #12151c;
+  padding: 40px;
+  border-radius: 8px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #661b1c;
+  padding-bottom: 15px;
+}
+.modalTitle {
+  font-size: 24px;
+  font-weight: 600;
+  color: #f5f5f5;
+}
+.closeButton {
+  background: none;
+  border: none;
+  color: #f5f5f5;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Form */
+.formGroup {
+  margin-bottom: 20px;
+}
+.label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #f5f5f5;
+}
+.input, .select {
+  width: 100%;
+  padding: 12px;
+  background-color: #252933;
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+  color: #f5f5f5;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.modalActions {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #3a3a3a;
+}
+.btnCancel {
+  padding: 12px 30px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  background-color: #3a3a3a;
+  color: #f5f5f5;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+.btnSave {
+  padding: 12px 30px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  background-color: #661b1c;
+  color: #f5f5f5;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+textarea.autoGrow {
+  resize: none;
+  overflow: hidden;
+  min-height: 80px;
+  line-height: 1.4;
+}
